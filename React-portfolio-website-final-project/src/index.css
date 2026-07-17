@@ -55,7 +55,7 @@ body {
 
 .container {
   border: 2px solid var(--border);
-  width: 80%;
+    width: min(2000px, 100%);
   margin-left: auto;
   margin-right: auto;
   background-color: var(--secondary);

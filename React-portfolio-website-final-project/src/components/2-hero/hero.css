@@ -1,78 +1,865 @@
-/* ===========================
- table of contents
-==============================
-1. Left Section
-2. Right Section ==> animation*/
+/* ==========================================
+                HERO SECTION
+========================================== */
 
-section.hero {
-  margin-top: 3rem;
+.hero {
+  position: relative;
+   
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 120px 8% 80px;
+  background: var(--primary);
+}
+.hero{
+    width:100%;
 }
 
-/* ========================
-    1. Left Section
-=========================== */
-section.hero .parent-avatar.flex {
-  align-items: end;
-  gap: 0.6rem;
-  min-height: 88px;
+.hero-container{
+    max-width:1400px;
+    width:92%;
+    margin:auto;
 }
 
-section.hero .left-section {
-  flex-grow: 1;
+/* ==========================================
+            BACKGROUND
+========================================== */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-section.hero .icon-verified {
-  color: var(--blue);
-  font-size: 1.1rem;
-  margin-bottom: 0.3rem;
+/* Blur 1 */
+
+.blur {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
 }
 
-section.hero .avatar {
-  width: 88px;
+.blur1 {
+  width: 350px;
+  height: 350px;
+  background: rgba(20, 200, 184, .18);
+
+  top: -100px;
+  left: -120px;
+}
+
+.blur2 {
+  width: 400px;
+  height: 400px;
+
+  background: rgba(93, 93, 245, .16);
+
+  right: -120px;
+  bottom: -120px;
+}
+
+/* Grid */
+
+.grid {
+
+  position: absolute;
+
+  inset: 0;
+
+  opacity: .05;
+
+  background-image:
+    linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px);
+
+  background-size: 45px 45px;
+
+}
+
+/* ==========================================
+            CONTAINER
+========================================== */
+
+.hero-container {
+
+  width: 100%;
+
+  max-width: 1350px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: 1.1fr .9fr;
+
+  gap: 70px;
+
+  align-items: center;
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+/* ==========================================
+            LEFT
+========================================== */
+
+.hero-left {
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+/* Badge */
+
+.hero-badge {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  width: fit-content;
+
+  padding: 10px 20px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(20,200,184,.25);
+
+  background: rgba(255,255,255,.04);
+
+  backdrop-filter: blur(12px);
+
+  color: #16d8c3;
+
+  font-weight: 600;
+
+  margin-bottom: 30px;
+
+}
+
+.circle {
+
+  width: 10px;
+
+  height: 10px;
 
   border-radius: 50%;
-  border: 1px solid darkorange;
-  padding: 1px;
-  box-shadow: 2px 2px 40px rgba(203, 200, 200, 0.586) inset;
+
+  background: #16d8c3;
+
 }
 
-section.hero h1.title {
-  font-size: 2.85rem;
-  line-height: 3.3rem;
-  margin: 24px 0;
+/* ==========================================
+            TITLE
+========================================== */
+
+.hero-title {
+
+  font-size: 4.6rem;
+
+  font-weight: 800;
+
   color: var(--title);
+
+  line-height: 1.1;
+
+  margin-bottom: 20px;
+
 }
 
-section.hero p.sub-title {
+.hero-title span {
+
+  display: block;
+
+  background: linear-gradient(
+    90deg,
+    #16d8c3,
+    #5d5df5
+  );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+}
+
+/* ==========================================
+            TYPING
+========================================== */
+
+.typing {
+
+  font-size: 1.8rem;
+
+  font-weight: 600;
+
   color: var(--subtitle);
-  font-size: 0.9rem;
-  line-height: 1.65rem;
-  margin-bottom: 32px;
+
+  margin-bottom: 25px;
+
 }
 
-section.hero .all-icons {
-  font-size: 1.3rem;
-  gap: 1.5rem;
+/* ==========================================
+            DESCRIPTION
+========================================== */
+
+.hero-text {
+
+  max-width: 620px;
+
   color: var(--subtitle);
+
+  line-height: 1.9;
+
+  font-size: 1.05rem;
+
+  margin-bottom: 40px;
+
+}
+/* ==========================================
+            HERO BUTTONS
+========================================== */
+.hero-buttons{
+    display:flex;
+    justify-content:flex-start;
+    margin-bottom:10px;
 }
 
-section.hero .all-icons .icon:hover {
-  font-size: 1.4rem;
-  transition: 0.3s;
-  cursor: pointer;
-  color: var(--icon-hover);
+.hero-buttons .btn-primary{
+    min-width:70px;
 }
 
-/* ===================================
-    2. Right Section ==> animation
-====================================== */
-section.hero .animation {
-  width: 100%;
-  translate: 100px 55px;
+.btn-primary,
+.btn-secondary{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+
+  padding:16px 30px;
+
+  border-radius:14px;
+
+  font-size:1rem;
+  font-weight:600;
+
+  text-decoration:none;
+
+  transition:.35s ease;
 }
 
-@media (max-width: 1250px) {
-  section.hero .animation {
-    display: none;
-  }
+/* Primary */
+
+.btn-primary{
+
+  color:#fff;
+
+  background:linear-gradient(
+      135deg,
+      #16d8c3,
+      #5d5df5
+  );
+
+  box-shadow:
+      0 10px 30px rgba(22,216,195,.25);
+
 }
+
+.btn-primary:hover{
+
+  transform:translateY(-5px);
+
+  box-shadow:
+      0 20px 45px rgba(22,216,195,.35);
+
+}
+
+/* Secondary */
+
+.btn-secondary{
+
+  color:var(--title);
+
+  background:rgba(255,255,255,.05);
+
+  border:1px solid var(--border);
+
+  backdrop-filter:blur(15px);
+
+}
+
+.btn-secondary:hover{
+
+  transform:translateY(-5px);
+
+  border-color:#16d8c3;
+
+  color:#16d8c3;
+
+}
+
+/* ==========================================
+            SOCIAL ICONS
+========================================== */
+
+.hero-social{
+
+  display:flex;
+  align-items:center;
+  gap:16px;
+
+}
+
+.hero-social a{
+
+  width:52px;
+  height:52px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:16px;
+
+  color:var(--title);
+
+  text-decoration:none;
+
+  font-size:1.2rem;
+
+  background:rgba(255,255,255,.05);
+
+  border:1px solid var(--border);
+
+  backdrop-filter:blur(20px);
+
+  transition:.35s;
+
+}
+
+.hero-social a:hover{
+
+  transform:translateY(-6px);
+
+  color:white;
+
+  background:linear-gradient(
+      135deg,
+      #16d8c3,
+      #5d5df5
+  );
+
+}
+
+/* ==========================================
+            RIGHT SIDE
+========================================== */
+
+.hero-right{
+
+  position:relative;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+}
+
+/* ==========================================
+            GLASS CARD
+========================================== */
+
+.hero-card{
+
+  position:relative;
+
+  width:430px;
+
+  height:530px;
+
+  border-radius:35px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  overflow:hidden;
+
+  background:rgba(255,255,255,.05);
+
+  backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+
+      0 25px 60px rgba(0,0,0,.25);
+
+}
+
+/* ==========================================
+            IMAGE
+========================================== */
+
+.hero-image{
+
+  width:320px;
+
+  height:320px;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  border:4px solid rgba(22,216,195,.25);
+
+  box-shadow:
+      0 20px 45px rgba(0,0,0,.25);
+
+}
+
+.hero-image img{
+
+  width:100%;
+
+  height:100%;
+
+  object-fit:cover;
+
+}
+
+/* ==========================================
+            GLOW
+========================================== */
+
+.glow{
+
+position:absolute;
+
+border-radius:50%;
+
+filter:blur(90px);
+
+z-index:-1;
+
+}
+
+.glow-one{
+
+width:260px;
+
+height:260px;
+
+background:#16d8c3;
+
+left:-70px;
+
+top:-70px;
+
+opacity:.18;
+
+}
+
+.glow-two{
+
+width:260px;
+
+height:260px;
+
+background:#5d5df5;
+
+right:-70px;
+
+bottom:-70px;
+
+opacity:.18;
+
+}
+/* ==========================================
+          FLOATING TECH CARDS
+========================================== */
+
+.floating{
+    position:absolute;
+
+    padding:10px 18px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    color:var(--title);
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.18);
+
+    animation:float 5s ease-in-out infinite;
+}
+
+.react{
+
+    top:45px;
+    left:-40px;
+
+}
+
+.js{
+
+    top:120px;
+    right:-35px;
+
+    animation-delay:.5s;
+
+}
+
+.api{
+
+    bottom:135px;
+    left:-55px;
+
+    animation-delay:1s;
+
+}
+
+.git{
+
+    bottom:55px;
+    right:-30px;
+
+    animation-delay:1.5s;
+
+}
+
+.testing{
+
+    top:240px;
+    right:-60px;
+
+    animation-delay:2s;
+
+}
+
+/* ==========================================
+            FLOAT ANIMATION
+========================================== */
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==========================================
+          SCROLL INDICATOR
+========================================== */
+
+.scroll-down{
+
+position:absolute;
+
+left:50%;
+
+bottom:35px;
+
+transform:translateX(-50%);
+
+}
+
+.scroll-down span{
+
+display:block;
+
+width:28px;
+
+height:48px;
+
+border:2px solid rgba(255,255,255,.25);
+
+border-radius:30px;
+
+position:relative;
+
+}
+
+.scroll-down span::before{
+
+content:"";
+
+position:absolute;
+
+top:8px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:6px;
+
+height:6px;
+
+border-radius:50%;
+
+background:#16d8c3;
+
+animation:scroll 1.8s infinite;
+
+}
+
+@keyframes scroll{
+
+0%{
+
+opacity:1;
+
+transform:translate(-50%,0);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:translate(-50%,18px);
+
+}
+
+}
+
+/* ==========================================
+            RESPONSIVE
+========================================== */
+
+@media(max-width:1100px){
+
+.hero-container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+gap:60px;
+
+}
+
+.hero-left{
+
+align-items:center;
+
+}
+
+.hero-buttons{
+
+justify-content:center;
+
+}
+
+.hero-social{
+
+justify-content:center;
+
+}
+
+.hero-right{
+
+order:-1;
+
+}
+
+.floating{
+
+display:none;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero{
+
+padding:110px 25px 70px;
+
+}
+
+.hero-title{
+
+font-size:3.2rem;
+
+}
+
+.typing{
+
+font-size:1.4rem;
+
+}
+
+.hero-text{
+
+font-size:1rem;
+
+}
+
+.hero-card{
+
+width:320px;
+
+height:420px;
+
+}
+
+.hero-image{
+
+width:240px;
+
+height:240px;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+width:100%;
+
+}
+
+.btn-primary,
+.btn-secondary{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.hero{
+
+padding:95px 18px 60px;
+
+}
+
+.hero-title{
+
+font-size:2.4rem;
+
+}
+
+.typing{
+
+font-size:1.15rem;
+
+}
+
+.hero-text{
+
+font-size:.95rem;
+
+}
+
+.hero-card{
+
+width:260px;
+
+height:340px;
+
+}
+
+.hero-image{
+
+width:180px;
+
+height:180px;
+
+}
+
+.hero-social{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.scroll-down{
+
+display:none;
+
+}
+
+}
+
+/* ==========================================
+        SMOOTH ENTRANCE
+========================================== */
+
+.hero-left>*{
+
+animation:fadeUp .8s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+/* ===========================
+   Desktop Only Button
+=========================== */
+
+.desktop-only{
+    display: flex;
+}
+
